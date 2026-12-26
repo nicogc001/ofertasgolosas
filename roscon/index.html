@@ -70,6 +70,8 @@ summary{cursor:pointer;font-weight:600;margin-bottom:12px}
 .guirnalda{height:26px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2268%22%20height%3D%2226%22%20fill%3D%22none%22%20stroke%3D%22%232f6145%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M0%204Q34%2020%2068%204%22/%3E%3Cpath%20d%3D%22M10%207l-7%208M10%207l7%208M10%207l-9%202M10%207l9%202%22/%3E%3Cpath%20d%3D%22M22%2010l-7%208M22%2010l7%208M22%2010l-9%202M22%2010l9%202%22/%3E%3Cpath%20d%3D%22M34%2012l-7%208M34%2012l7%208M34%2012l-9%202M34%2012l9%202%22/%3E%3Cpath%20d%3D%22M46%2010l-7%208M46%2010l7%208M46%2010l-9%202M46%2010l9%202%22/%3E%3Cpath%20d%3D%22M58%207l-7%208M58%207l7%208M58%207l-9%202M58%207l9%202%22/%3E%3Cg%20fill%3D%22%23b3261e%22%20stroke%3D%22none%22%3E%3Ccircle%20cx%3D%221%22%20cy%3D%226%22%20r%3D%223.6%22/%3E%3Ccircle%20cx%3D%2267%22%20cy%3D%226%22%20r%3D%223.6%22/%3E%3Ccircle%20cx%3D%224%22%20cy%3D%2211%22%20r%3D%222.8%22/%3E%3C/g%3E%3C/svg%3E") repeat-x center top}
 .regalo{margin:0;padding:10px 20px 14px;text-align:center;font-size:1.3rem;line-height:1.3;color:var(--acento)}
 .regalo a{display:block;font:400 .85rem 'Source Serif 4',serif;-webkit-text-stroke:0;color:var(--gris);margin-top:4px}
+.dia6{margin:8px 0 0;font-size:.95rem;font-weight:600;color:var(--acento)}
+.ops input:disabled+span{opacity:.4;cursor:not-allowed;text-decoration:line-through}
 h1,h2,h3,.regalo,.vale .t,.grande{font-family:'Handlee','Source Serif 4',cursive;font-weight:400;-webkit-text-stroke:.5px currentColor}
 h2::before{content:"";display:block;height:30px;margin-bottom:12px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2230%22%20viewBox%3D%220%200%2064%2030%22%3E%3Cg%20fill%3D%22%232f6145%22%3E%3Cpath%20d%3D%22M30%2018C24%206%2014%208%204%206c4%205%202%208%208%2010-2%205%203%207%203%207%206-3%209%201%2015-5z%22/%3E%3Cpath%20d%3D%22M34%2018C40%206%2050%208%2060%206c-4%205-2%208-8%2010%202%205-3%207-3%207-6-3-9%201-15-5z%22/%3E%3C/g%3E%3Cg%20fill%3D%22%23b3261e%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2215%22%20r%3D%224.2%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2221%22%20r%3D%223.6%22/%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2221%22%20r%3D%223.6%22/%3E%3C/g%3E%3C/svg%3E") no-repeat center}
 .oferta{background:#fde6d2}
@@ -117,7 +119,8 @@ footer{background:#fde6d2}
 <label><input type="radio" name="tienda" value="Espacio Torrelodones"><span>Espacio Torrelodones</span></label></div></fieldset>
 <fieldset><legend>Día de recogida</legend><div class="ops">
 <label><input type="radio" name="dia" value="5 de enero" checked><span>5 enero</span></label>
-<label><input type="radio" name="dia" value="6 de enero"><span>6 enero</span></label></div></fieldset>
+<label><input type="radio" name="dia" value="6 de enero"><span>6 enero</span></label></div>
+<p class="dia6" id="dia6" role="status">El 6 de enero solo se recoge en la tienda del Pueblo.</p></fieldset>
 <button class="btn" type="submit" id="enviar">Enviar por WhatsApp</button>
 <p id="aviso" role="alert"></p>
 <small class="centro" id="nota">Se abrirá WhatsApp con el mensaje escrito. Si tienes alguna alergia, indícanoslo.</small>
@@ -154,6 +157,7 @@ footer{background:#fde6d2}
 
 <section class="w" style="padding-top:0">
 <h2>Dónde recogerlo</h2>
+<p class="centro"><b>El 6 de enero solo se recoge en la tienda del Pueblo.</b></p>
 <div class="tiendas">
 <div><h3>Pueblo</h3><p>C/ José Sánchez Rubio, 2<br>28250 Torrelodones</p><p>L-V: 8:30-14:00 y 16:00-20:00<br>Fines de semana y festivos:<br>9:00-14:00 y 16:00-20:00</p><p><a href="tel:+34918596711">91 859 67 11</a></p></div>
 <div><h3>Espacio Torrelodones</h3><p>C. C. Espacio Torrelodones</p><p>L-S: 10:00-22:00<br>Domingos y festivos:<br>11:00-21:00</p><p><a href="tel:+34919121165">91 912 11 65</a></p></div>
@@ -2549,6 +2553,13 @@ $('pedido').addEventListener('submit', async e => {
 
 $('otra').addEventListener('click', () => { $('hecho').hidden = true; $('pedido').hidden = false; });
 const sabor = () => $('sabores').hidden = val('relleno') !== 'Relleno';
+const solo6 = () => {
+  const seis = val('dia') === '6 de enero', [pueblo, espacio] = document.querySelectorAll('input[name=tienda]');
+  if (seis) pueblo.checked = true;
+  espacio.disabled = seis;
+};
+document.querySelectorAll('input[name=dia]').forEach(r => r.addEventListener('change', solo6));
+solo6();
 document.querySelectorAll('input[name=relleno]').forEach(r => r.addEventListener('change', sabor));
 sabor();
 // El enlace que va en el WhatsApp (#v=CODIGO) abre el vale.
