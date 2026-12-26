@@ -45,6 +45,9 @@ input[type=text],input[type=number]{width:100%;font:inherit;color:inherit;backgr
 form .btn{width:100%}
 .vale{background:#fff;border:2px dashed var(--acento);border-radius:10px;padding:18px 16px;margin:0 auto 24px;max-width:360px;scroll-margin:12px}
 .vale .marcav{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;margin:0 0 6px}
+.ticket{font-weight:600;line-height:1.3;margin:12px 0 0}
+.grande{font-size:1.45rem;font-weight:600;line-height:1.3;scroll-margin:16px}
+#wa{display:block}
 .captura{border-top:1px solid var(--linea);padding-top:12px;margin:14px 0 0;font-weight:600;line-height:1.3;color:var(--acento)}
 .vale .t{font-size:1.4rem;font-weight:600;margin:0 0 12px}
 #qr svg{display:block;width:200px;height:200px;margin:0 auto 12px}
@@ -74,7 +77,7 @@ summary{cursor:pointer;font-weight:600;margin-bottom:12px}
 <section class="oferta"><div class="w">
 <h2>Resérvalo por la web y te invitamos a desayunar</h2>
 <p>Un desayuno de regalo para las 50 primeras reservas, con tu vale y su código QR.</p>
-<small>Canjeable en tienda del 7 de enero al 31 de marzo de 2027. Oferta pendiente de confirmar.</small>
+<small>Imprescindible presentar el ticket de pago del roscón. Canjeable en tienda del 7 de enero al 31 de marzo de 2027. Oferta pendiente de confirmar.</small>
 </div></section>
 <section class="w">
 <h2>Precios</h2>
@@ -111,10 +114,18 @@ summary{cursor:pointer;font-weight:600;margin-bottom:12px}
 <small class="centro" id="nota">Se abrirá WhatsApp con el mensaje escrito. Si tienes alguna alergia, indícanoslo.</small>
 </form>
 <div id="hecho" class="centro" hidden>
+<div id="paso2">
+<p class="grande" id="titulo2">Paso 2 de 2: envía tu pedido por WhatsApp</p>
 <p id="estado"></p>
-<div id="vale" class="vale" hidden><p class="marcav">Pastelería El Caballo Goloso</p><p class="t">Vale por un desayuno</p><div id="qr"></div><p class="cod" id="cod"></p><p id="titular"></p><small>Un solo uso. Canjeable en tienda del 7 de enero al 31 de marzo de 2027, tras recoger tu roscón.</small><p class="captura">Haz una captura de pantalla y enséñala en tienda</p></div>
-<p><a class="btn" id="wa" target="_blank" rel="noopener">Último paso: enviar por WhatsApp</a></p>
+<p><a class="btn" id="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a></p>
+</div>
+<div id="final" hidden>
+<p class="grande" id="listo">¡Listo! Este es tu vale</p>
+<div id="vale" class="vale" hidden><p class="marcav">Pastelería El Caballo Goloso</p><p class="t">Vale por un desayuno</p><div id="qr"></div><p class="cod" id="cod"></p><p id="titular"></p><small>Un solo uso. Canjeable en tienda del 7 de enero al 31 de marzo de 2027.</small><p class="ticket">Imprescindible presentarlo junto con el ticket de pago del roscón. Guárdalo.</p><p class="captura">Haz una captura de pantalla y enséñala en tienda</p></div>
 <p id="guardarp"><button type="button" class="link" id="guardar">Guardar el vale como imagen</button></p>
+<p><a id="wa2" target="_blank" rel="noopener">¿No se envió? Abrir WhatsApp otra vez</a></p>
+<p id="tiendap" hidden><a id="tienda" target="_blank" rel="noopener">Validar (solo tienda)</a></p>
+</div>
 <p><button type="button" class="link" id="otra">Hacer otra reserva</button></p>
 </div>
 </section>
@@ -129,7 +140,7 @@ summary{cursor:pointer;font-weight:600;margin-bottom:12px}
 <footer><div class="w">
 <details><summary>Condiciones de la oferta</summary>
 <p>Organiza: ALNIDA SLU, Pastelería El Caballo Goloso.</p>
-<p>Las 50 primeras reservas hechas desde esta web hasta el 4 de enero de 2027 a las 23:59 reciben un desayuno de regalo. Es uno por reserva, aunque incluya varios roscones. Cada vale tiene un código único, se usa una sola vez y solo vale si el pedido se envió por WhatsApp y el roscón se recogió. Para canjearlo, enséñalo en tienda del 7 de enero al 31 de marzo de 2027. No se cambia por dinero.</p></details>
+<p>Las 50 primeras reservas hechas desde esta web hasta el 4 de enero de 2027 a las 23:59 reciben un desayuno de regalo. Es uno por reserva, aunque incluya varios roscones. Cada vale tiene un código único, se usa una sola vez y solo vale si el pedido se envió por WhatsApp y el roscón se recogió. Para canjearlo, enséñalo en tienda junto con el ticket de pago del roscón, del 7 de enero al 31 de marzo de 2027. No se cambia por dinero.</p></details>
 <details><summary>Privacidad</summary>
 <p>Responsable: ALNIDA SLU. Contacto: 91 859 67 11. Al pulsar Reservar guardamos tu nombre, los datos del pedido y el código del vale en una hoja de cálculo de Google. Al enviar el WhatsApp recibimos además tu teléfono. Los usamos solo para gestionar la reserva y la oferta. Los borraremos cuando termine el plazo de canje, salvo obligación legal. Puedes pedir acceder a ellos, corregirlos o borrarlos, y reclamar ante la AEPD. El vale se guarda también en tu navegador para que no lo pierdas. Google y WhatsApp aplican sus propias políticas.</p></details>
 </div></footer>
@@ -2444,21 +2455,32 @@ if (API) {
   $('nota').textContent = 'Después envías el pedido por WhatsApp. Si tienes alguna alergia, indícanoslo.';
 }
 
-function mostrar(r) {
-  $('pedido').hidden = true; $('hecho').hidden = false;
-  $('wa').href = wa(r.msg);
+const WEB = 'https://ofertasgolosas.com/roscon/';
+let actual = null;
+function guardarEstado(r) { if (r.codigo) try { localStorage.setItem('vale', JSON.stringify(r)); } catch (x) {} }
+function pintar(r) {
   $('vale').hidden = $('guardarp').hidden = !r.codigo;
-  $('estado').innerHTML = '<b>Último paso: envíanos tu pedido por WhatsApp.</b> Sin ese mensaje no queda reservado.';
-  if (r.codigo) {
-    const q = qrcode(0, 'M'); q.addData(r.url); q.make();
-    $('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 8, scalable: true });
-    $('cod').textContent = r.codigo; $('titular').textContent = r.nombre;
-  } else if (r.motivo) {
-    $('estado').innerHTML = (r.motivo === 'agotado' ? 'Los 50 vales de desayuno ya se han agotado. ' : '') + '<b>Envíanos tu pedido por WhatsApp</b> para reservar.';
-  }
-  $('guardar').onclick = () => guardar(r);
-  if (r.codigo) $('vale').scrollIntoView();
+  if (!r.codigo) return;
+  const q = qrcode(0, 'M'); q.addData(r.url); q.make();
+  $('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 8, scalable: true });
+  $('cod').textContent = r.codigo; $('titular').textContent = r.nombre || '';
 }
+// Paso 2: enviar el WhatsApp. El vale no aparece hasta que se pulsa el botón.
+function mostrar(r) {
+  actual = r;
+  $('pedido').hidden = true; $('hecho').hidden = false;
+  $('paso2').hidden = !!r.enviado; $('final').hidden = !r.enviado;
+  if (r.msg) $('wa').href = $('wa2').href = wa(r.msg);
+  $('wa2').parentElement.hidden = !r.msg;
+  $('estado').textContent = r.codigo ? 'Tu vale aparecerá al enviarlo. Sin ese mensaje no queda reservado.'
+    : (r.motivo === 'agotado' ? 'Los 50 vales de desayuno ya se han agotado. ' : '') + 'Sin ese mensaje no queda reservado.';
+  $('listo').textContent = r.codigo ? '¡Listo! Este es tu vale' : '¡Listo! Envía el mensaje en WhatsApp para terminar';
+  pintar(r);
+  $('guardar').onclick = () => guardar(r);
+}
+$('wa').addEventListener('click', () => setTimeout(() => {
+  actual.enviado = true; guardarEstado(actual); mostrar(actual); $('listo').scrollIntoView();
+}, 600));
 
 function guardar(r) {
   const c = document.createElement('canvas'), x = c.getContext('2d');
@@ -2470,8 +2492,8 @@ function guardar(r) {
   const q = qrcode(0, 'M'); q.addData(r.url); q.make();
   const n = q.getModuleCount(), m = Math.floor(560 / n), o = (800 - n * m) / 2;
   for (let f = 0; f < n; f++) for (let k = 0; k < n; k++) if (q.isDark(f, k)) x.fillRect(o + k * m, 200 + f * m, m, m);
-  t(r.codigo, 830, 40, true); t(r.nombre, 890, 32);
-  t('Un solo uso, tras recoger tu roscón.', 950, 26); t('Del 7 de enero al 31 de marzo de 2027.', 990, 26);
+  t(r.codigo, 830, 40, true); t(r.nombre || '', 890, 32);
+  t('Imprescindible el ticket de pago del roscón.', 945, 28, true); t('Un solo uso, del 7 de enero al 31 de marzo de 2027.', 992, 26);
   const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = `vale-${r.codigo}.png`; a.click();
 }
 
@@ -2495,10 +2517,11 @@ $('pedido').addEventListener('submit', async e => {
     const res = await fetch(API, { method: 'POST', body: JSON.stringify({ id, nombre, cantidad: n, tipo, tienda: val('tienda'), dia: val('dia') }) });
     const d = await res.json();
     if (!d.ok) throw new Error();
-    const r = { codigo: d.codigo, url: d.url, motivo: d.motivo, nombre, msg: msg + (d.codigo ? `\nVale desayuno: ${d.codigo}\n${d.url}` : '') };
-    if (d.codigo) try { localStorage.setItem('vale', JSON.stringify(r)); } catch (x) {}
+    const r = { codigo: d.codigo, url: d.url, motivo: d.motivo, nombre, msg: msg + (d.codigo ? `\nMi vale de desayuno: ${WEB}#v=${d.codigo}` : '') };
+    guardarEstado(r);
     id = '';
     mostrar(r);
+    $('titulo2').scrollIntoView();
   } catch (x) {
     $('aviso').innerHTML = `No hemos podido generar el vale. Vuelve a intentarlo o <a target="_blank" href="${wa(msg)}">envía el pedido por WhatsApp</a>.`;
   } finally { b.disabled = false; b.textContent = antes; }
@@ -2508,7 +2531,17 @@ $('otra').addEventListener('click', () => { $('hecho').hidden = true; $('pedido'
 const sabor = () => $('sabores').hidden = val('relleno') !== 'Relleno';
 document.querySelectorAll('input[name=relleno]').forEach(r => r.addEventListener('change', sabor));
 sabor();
-if (API) try { const g = JSON.parse(localStorage.getItem('vale')); if (g && g.codigo) mostrar(g); } catch (x) {}
+// El enlace que va en el WhatsApp (#v=CODIGO) abre el vale.
+const enlace = /^#v=(CG-[A-Z2-9]{8}-[A-Z2-9]{4})$/.exec(location.hash);
+let g = null;
+try { g = JSON.parse(localStorage.getItem('vale')); } catch (x) {}
+if (API && enlace) {
+  const propio = g && g.codigo === enlace[1];
+  mostrar({ codigo: enlace[1], url: `${API}?v=${enlace[1]}`, nombre: propio ? g.nombre : '', enviado: true });
+  $('listo').textContent = 'Vale de desayuno';
+  $('tienda').href = `${API}?v=${enlace[1]}`; $('tiendap').hidden = false;
+  addEventListener('load', () => $('listo').scrollIntoView());
+} else if (API && g && g.codigo) mostrar(g);
 if ('IntersectionObserver' in window) {
   const vis = {};
   const io = new IntersectionObserver(es => {
