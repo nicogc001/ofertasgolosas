@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>El Roscón Premiado de Reyes</title>
+<meta name="claude:search" content="Página de campaña de una pastelería para reservar el roscón de Reyes por WhatsApp. Explica la promoción con vales escondidos, muestra una lista de precios y tiene un formulario de reserva.">
+<meta property="og:title" content="Este roscón puede llevar premio · El Caballo Goloso">
+<meta property="og:description" content="Reserva tu roscón de Reyes en Torrelodones por WhatsApp.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,700;1,400&family=Oswald:wght@600&display=swap">
+<style>
+body{margin:0;background:#fff;color:#3b1f0e;font:17px/1.55 Bitter,Georgia,serif}
+.w{max-width:680px;margin:0 auto;padding:36px 22px}
+h1,h2{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;line-height:1.05;margin:0 0 18px}
+.foto{display:flex;align-items:center;justify-content:center;background:#fbe6d0;color:#55504a;font-style:italic;text-align:center;padding:16px}
+</style>
+</head>
+<body>
+<style>header{background:#b4470f;color:#fff}h1{font-size:clamp(3rem,13vw,5.5rem)}h1 span{color:#ffe3b8}.b{display:inline-block;background:#ffc266;color:#3b1f0e;font:600 1.15rem Oswald,sans-serif;text-transform:uppercase;text-decoration:none;padding:14px 26px}</style>
+<header><div class="w"><p>Pastelería El Caballo Goloso, Torrelodones</p><h1>Este roscón <span>puede llevar premio</span></h1><p>Habrá vales si más de 50 personas reservamos para el 5 o el 6. ¡Corre la voz!</p><a class="b" href="#reserva">Apártame uno</a></div></header>
+<svg class="g-n" aria-hidden="true"><defs><pattern id="gn" width="120" height="46" patternUnits="userSpaceOnUse"><path d="M0 4Q60 34 120 4" fill="none" stroke="#1f5c3a" stroke-width="9"/><circle cx="30" cy="24" r="7" fill="#b3261e"/><circle cx="60" cy="31" r="7" fill="#d99a1e"/><circle cx="90" cy="24" r="7" fill="#b3261e"/></pattern></defs><rect width="100%" height="46" fill="url(#gn)"/></svg>
+<svg viewBox="0 0 240 190" role="img" aria-label="Dibujo de un roscón de Reyes" style="display:block;width:min(320px,80%);margin:24px auto 0"><ellipse cx="120" cy="95" rx="85" ry="58" fill="none" stroke="#d9933d" stroke-width="44"/><ellipse cx="120" cy="91" rx="85" ry="56" fill="none" stroke="#fff3d6" stroke-width="6" stroke-dasharray="4 14" stroke-linecap="round"/><g fill="#b3261e"><circle cx="58" cy="57" r="11"/><circle cx="198" cy="118" r="11"/><circle cx="92" cy="150" r="11"/></g><g fill="#1f5c3a"><circle cx="180" cy="54" r="11"/><circle cx="42" cy="118" r="11"/></g><g fill="#d99a1e"><circle cx="118" cy="37" r="11"/><circle cx="150" cy="150" r="11"/></g></svg>
+<section class="w"><h2>Lo que pasa estos días en el obrador</h2>
+<p>Entre bandeja y bandeja escondemos unos cuantos vales (ver condición). Si te sale uno, ven a enseñárnoslo: hay 16 premios, canjeables hasta el 31 de marzo de 2027 (propuesta pendiente de confirmar):</p>
+<ul><li>3 tartas gratis</li><li>5 desayunos para dos</li><li>8 bandejas de pastas de 250 g</li></ul>
+<p><b>Condición:</b> los premios solo se activan si más de 50 personas reservan desde esta web su roscón para el 5 o el 6 de enero, antes del 3 de enero incluido. Si no se llega, no habrá vales; tu reserva y su precio no cambian.</p>
+<p>Para llevarte el tuyo, escríbenos, te confirmamos y lo recoges sin esperar cola.</p>
+<p><i>Felices fiestas de parte de la familia de El Caballo Goloso.</i></p></section>
+<style>.p{display:flex;gap:8px;align-items:baseline;margin:12px 0}.p i{flex:1;border-bottom:2px dotted #e0a878}</style>
+<section class="w"><h2>Precios</h2>
+<div class="p"><b>Sin relleno</b> 500 g<i></i>29,60 €</div>
+<div class="p"><b>Relleno</b> 500 g<i></i>40 €</div></section>
+<style>#reserva{border-top:6px solid #b4470f}#reserva label{display:block;margin-bottom:14px;font-weight:700}#reserva input,#reserva select{display:block;box-sizing:border-box;width:100%;padding:10px 0;font:inherit;background:#fff;border:0;border-bottom:2px solid #3b1f0e;border-radius:0}</style>
+<section class="w" id="reserva"><h2>Apunta tu roscón</h2>
+<label>A nombre de<input id="nombre" autocomplete="name"></label>
+<label>Relleno<select id="relleno"><option value="Sin relleno">Sin relleno (29,60 €)</option><option value="Nata">Nata (40 €)</option></select></label>
+<label>Tienda<select id="tienda"><option>Pueblo</option><option>Espacio Torrelodones</option></select></label>
+<label>Lo recojo el<select id="dia"><option>4 de enero</option><option selected>5 de enero</option><option>6 de enero</option></select></label>
+<p>Premios sujetos a superar las 50 personas con reserva web para el 5 o 6 de enero.</p>
+<a class="b" id="enviar" target="_blank" rel="noopener">Pedirlo por WhatsApp</a>
+<p id="aviso" role="status"></p>
+<p>Si tienes alguna alergia, dínoslo antes.</p>
+<p><b>Pueblo</b><br>C/ José Sánchez Rubio, 2, 28250 Torrelodones<br>Lunes a viernes: 8:30-14:00 y 16:00-20:00<br>Fines de semana y festivos: 9:00-14:00 y 16:00-20:00<br><a href="tel:+34918596711">91 859 67 11</a></p>
+<p><b>Espacio Torrelodones</b><br>C. C. Espacio Torrelodones<br>Lunes a sábado: 10:00-22:00<br>Domingos y festivos: 11:00-21:00<br><a href="tel:+34919121165">91 912 11 65</a></p></section>
+<style>header{background-image:radial-gradient(#ffffff99 2px,transparent 3px),radial-gradient(#ffffff66 1.5px,transparent 2px);background-size:70px 70px,43px 43px;background-position:0 0,20px 30px}h2{color:#1f5c3a}h2::before{content:"★ ";color:#d99a1e}#reserva{border-top-color:#1f5c3a!important}.g-n{display:block;width:100%;height:46px}</style>
+<style>footer details{margin-bottom:14px;font-size:.95rem}footer summary{font-weight:700;cursor:pointer}</style>
+<footer class="w"><details><summary>Bases de la promoción</summary>
+<p>Organiza: [RAZÓN SOCIAL Y NIF], Pastelería El Caballo Goloso.</p>
+<p>Participan las reservas hechas desde esta web hasta el 3 de enero de 2027 incluido, para recoger el 5 o el 6 de enero. Se activa si las hacen más de 50 personas distintas. El 4 de enero se avisará por WhatsApp a quienes hayan reservado de si hay vales.</p>
+<p>Premios: 3 tartas, 5 desayunos para dos y 8 bandejas de pastas de 250 g. Los 16 vales se reparten al azar entre los roscones reservados desde la web. Se canjean en tienda, entregando el vale, hasta el 31 de marzo de 2027. No se cambian por dinero.</p></details>
+<details><summary>Privacidad</summary>
+<p>Responsable: [RAZÓN SOCIAL, NIF Y CORREO DE CONTACTO]. Al enviar el WhatsApp recibimos tu teléfono, tu nombre y los datos del pedido, y los usamos solo para gestionar la reserva y la promoción. Los borraremos cuando termine el plazo de canje, salvo obligación legal. Puedes pedir acceder a ellos, corregirlos o borrarlos escribiendo al correo de contacto, y reclamar ante la AEPD. Esta web no guarda lo que escribes en el formulario. WhatsApp aplica su propia política.</p></details></footer>
+<script>
+const TEL = ''; // WhatsApp de la pastelería con prefijo, ej. 34XXXXXXXXX
+const ids = ['nombre','relleno','tienda','dia'];
+const $ = id => document.getElementById(id);
+function upd(){
+  if(!TEL){ $('aviso').textContent = 'Borrador: las reservas todavía no están activas.'; return; }
+  const msg = `Hola, quiero reservar un roscón de 500 g (${$('relleno').value.toLowerCase()}) para recoger en ${$('tienda').value} el ${$('dia').value}. Nombre: ${$('nombre').value} (reserva web)`;
+  $('enviar').href = `https://wa.me/${TEL}?text=${encodeURIComponent(msg)}`;
+}
+ids.forEach(i => $(i).addEventListener('input', upd));
+window.claude?.hot?.snapshot(() => Object.fromEntries(ids.map(i => [i, $(i).value])));
+const start = d => { ids.forEach(i => { if(d && d[i] !== undefined) $(i).value = d[i]; }); upd(); };
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
+</script>
+</body>
+</html>
