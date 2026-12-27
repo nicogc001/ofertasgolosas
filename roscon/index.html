@@ -81,6 +81,16 @@ footer{background:#fde6d2}
 .adorno{height:62px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22150%22%20height%3D%2262%22%20viewBox%3D%220%200%20150%2062%22%3E%3Cpath%20d%3D%22M20%200V14%22%20stroke%3D%22%23b98a4a%22%20stroke-width%3D%221%22/%3E%3Crect%20x%3D%2217%22%20y%3D%2213%22%20width%3D%226%22%20height%3D%225%22%20fill%3D%22%23b98a4a%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2227%22%20r%3D%2210%22%20fill%3D%22%23b3261e%22/%3E%3Ccircle%20cx%3D%2216.5%22%20cy%3D%2223.5%22%20r%3D%222.2%22%20fill%3D%22%23fff%22%20opacity%3D%22.7%22/%3E%3Cpath%20d%3D%22M57%200V30%22%20stroke%3D%22%23b98a4a%22%20stroke-width%3D%221%22/%3E%3Cpolygon%20points%3D%2257.0%2C30.0%2059.6%2C36.4%2066.5%2C36.9%2061.3%2C41.4%2062.9%2C48.1%2057.0%2C44.5%2051.1%2C48.1%2052.7%2C41.4%2047.5%2C36.9%2054.4%2C36.4%22%20fill%3D%22%23d99a2b%22/%3E%3Cpath%20d%3D%22M95%200V26%22%20stroke%3D%22%23b98a4a%22%20stroke-width%3D%221%22/%3E%3Crect%20x%3D%2292%22%20y%3D%2225%22%20width%3D%226%22%20height%3D%225%22%20fill%3D%22%23b98a4a%22/%3E%3Ccircle%20cx%3D%2295%22%20cy%3D%2238%22%20r%3D%229%22%20fill%3D%22%232f6145%22/%3E%3Ccircle%20cx%3D%2291.85%22%20cy%3D%2234.85%22%20r%3D%221.98%22%20fill%3D%22%23fff%22%20opacity%3D%22.7%22/%3E%3Cpath%20d%3D%22M131%200V10%22%20stroke%3D%22%23b98a4a%22%20stroke-width%3D%221%22/%3E%3Cpolygon%20points%3D%22131.0%2C10.0%20133.1%2C15.1%20138.6%2C15.5%20134.4%2C19.1%20135.7%2C24.5%20131.0%2C21.6%20126.3%2C24.5%20127.6%2C19.1%20123.4%2C15.5%20128.9%2C15.1%22%20fill%3D%22%23d99a2b%22/%3E%3C/svg%3E") repeat-x center top}
 #condiciones h2::before{height:40px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22120%22%20height%3D%2240%22%20viewBox%3D%220%200%20120%2040%22%3E%3Cpath%20d%3D%22M6%2032L4%2014L13%2022L19%2010L25%2022L34%2014L32%2032Z%22%20fill%3D%22%23b3261e%22/%3E%3Crect%20x%3D%226%22%20y%3D%2234%22%20width%3D%2226%22%20height%3D%224%22%20rx%3D%221%22%20fill%3D%22%23b3261e%22/%3E%3Cpath%20d%3D%22M47%2026L45%208L54%2016L60%204L66%2016L75%208L73%2026Z%22%20fill%3D%22%23d99a2b%22/%3E%3Crect%20x%3D%2247%22%20y%3D%2228%22%20width%3D%2226%22%20height%3D%224%22%20rx%3D%221%22%20fill%3D%22%23d99a2b%22/%3E%3Cpath%20d%3D%22M88%2032L86%2014L95%2022L101%2010L107%2022L116%2014L114%2032Z%22%20fill%3D%22%232f6145%22/%3E%3Crect%20x%3D%2288%22%20y%3D%2234%22%20width%3D%2226%22%20height%3D%224%22%20rx%3D%221%22%20fill%3D%22%232f6145%22/%3E%3C/svg%3E") no-repeat center}
 .oferta{background:#fff1e4}
+.prod{background:#fff;border:1px solid var(--linea);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.prod.on{border-color:var(--acento);box-shadow:0 0 0 1px var(--acento)}
+.cab{display:flex;align-items:center;justify-content:space-between;gap:12px}.cab p{margin:0;line-height:1.35}.cab small{display:block;color:var(--gris)}
+.paso{display:flex;align-items:center;gap:4px;flex:none}
+.paso button{width:44px;height:44px;border-radius:50%;border:1px solid var(--acento);background:#fff;color:var(--acento);font-size:1.5rem;line-height:1;cursor:pointer;padding:0}
+.paso button:disabled{opacity:.3;cursor:default}
+.paso input[type=number]{width:40px;border:0;background:none;text-align:center;font-size:1.3rem;font-weight:600;padding:0;margin:0;-moz-appearance:textfield;appearance:textfield}
+.paso input::-webkit-inner-spin-button{display:none}
+#sabores{margin-top:12px}#sabores .de{margin:0 0 6px;font-size:.9rem;color:var(--gris)}
+.total{margin:4px 0 0;text-align:right;font-weight:600;font-size:1.15rem}
 </style>
 </head>
 <body>
@@ -97,7 +107,7 @@ footer{background:#fde6d2}
 <section class="w">
 <h2>Precios</h2>
 <ul class="precios">
-<li><span>Sin relleno<small>500 g</small></span><b>29,60 €</b></li>
+<li><span>Sin relleno<small>medio kg aprox.</small></span><b>29,60 €</b></li>
 <li><span>Relleno de nata, crema, trufa o combinado<small>1 kg aprox.</small></span><b>39,80 €</b></li>
 </ul>
 <p class="centro"><a class="btn" href="#reserva">Reservar</a></p>
@@ -108,15 +118,14 @@ footer{background:#fde6d2}
 <form id="pedido" novalidate>
 <label class="et" for="nombre">Nombre</label>
 <input type="text" id="nombre" autocomplete="name">
-<label class="et" for="cantidad">Número de roscones</label>
-<input type="number" id="cantidad" min="1" step="1" value="1" inputmode="numeric">
-<fieldset><legend>Tipo</legend><div class="ops">
-<label><input type="radio" name="relleno" value="Sin relleno" checked><span>Sin relleno</span></label>
-<label><input type="radio" name="relleno" value="Relleno"><span>Relleno</span></label></div></fieldset>
-<fieldset id="sabores" hidden><legend>Relleno (uno o varios)</legend><div class="ops">
+<fieldset><legend>¿Qué roscones quieres?</legend>
+<div class="prod"><div class="cab"><p><b>Sin relleno</b><small>medio kg aprox. · 29,60 €</small></p><div class="paso"><button type="button" data-para="nsin" data-d="-1" aria-label="Quitar un roscón sin relleno">−</button><input type="number" id="nsin" min="0" max="50" value="1" readonly aria-label="Roscones sin relleno"><button type="button" data-para="nsin" data-d="1" aria-label="Añadir un roscón sin relleno">+</button></div></div></div>
+<div class="prod"><div class="cab"><p><b>Con relleno</b><small>1 kg aprox. · 39,80 €</small></p><div class="paso"><button type="button" data-para="nrel" data-d="-1" aria-label="Quitar un roscón con relleno">−</button><input type="number" id="nrel" min="0" max="50" value="0" readonly aria-label="Roscones con relleno"><button type="button" data-para="nrel" data-d="1" aria-label="Añadir un roscón con relleno">+</button></div></div>
+<div id="sabores" hidden><p class="de">¿De qué? Puedes marcar varios</p><div class="ops">
 <label><input type="checkbox" name="sabor" value="nata"><span>Nata</span></label>
 <label><input type="checkbox" name="sabor" value="crema"><span>Crema</span></label>
-<label><input type="checkbox" name="sabor" value="trufa"><span>Trufa</span></label></div></fieldset>
+<label><input type="checkbox" name="sabor" value="trufa"><span>Trufa</span></label></div></div></div>
+<p class="total" id="total" aria-live="polite"></p></fieldset>
 <fieldset><legend>Tienda</legend><div class="ops">
 <label><input type="radio" name="tienda" value="Pueblo" checked><span>Pueblo</span></label>
 <label><input type="radio" name="tienda" value="Espacio Torrelodones"><span>Espacio Torrelodones</span></label></div></fieldset>
@@ -126,7 +135,7 @@ footer{background:#fde6d2}
 <p class="dia6" id="dia6" role="status">El 6 de enero solo se recoge en la tienda del Pueblo.</p></fieldset>
 <button class="btn" type="submit" id="enviar">Enviar por WhatsApp</button>
 <p id="aviso" role="alert"></p>
-<small class="centro" id="nota">Se abrirá WhatsApp con el mensaje escrito. Si tienes alguna alergia, indícanoslo.</small>
+<small class="centro" id="nota">Se abrirá WhatsApp con el mensaje escrito. Si tienes alguna alergia o quieres rellenos distintos, escríbelo en el mensaje.</small>
 </form>
 <div id="hecho" class="centro" hidden>
 <div id="paso2">
@@ -2480,7 +2489,7 @@ let id = '';
 const wa = msg => `https://wa.me/${TEL}?text=${encodeURIComponent(msg)}`;
 if (API) {
   $('enviar').textContent = 'Reservar y recibir mi vale';
-  $('nota').textContent = 'Después envías el pedido por WhatsApp. Si tienes alguna alergia, indícanoslo.';
+  $('nota').textContent = 'Después envías el pedido por WhatsApp. Si tienes alguna alergia o quieres rellenos distintos, escríbelo en el mensaje.';
 }
 
 const WEB = 'https://ofertasgolosas.com/roscon/';
@@ -2529,14 +2538,15 @@ $('pedido').addEventListener('submit', async e => {
   e.preventDefault();
   const nombre = $('nombre').value.trim();
   if (!nombre) { $('aviso').textContent = 'Escribe tu nombre para enviar el pedido.'; $('nombre').focus(); return; }
-  const n = Number($('cantidad').value);
-  if (!Number.isInteger(n) || n < 1 || n > 50) { $('aviso').textContent = 'Indica cuántos roscones quieres.'; $('cantidad').focus(); return; }
+  const ns = Number($('nsin').value), nr = Number($('nrel').value), n = ns + nr;
+  if (![ns, nr].every(x => Number.isInteger(x) && x >= 0) || n < 1 || n > 50) { $('aviso').textContent = 'Indica cuántos roscones quieres.'; $('nsin').scrollIntoView({ block: 'center' }); return; }
   const sabores = [...document.querySelectorAll('input[name=sabor]:checked')].map(c => c.value);
-  const relleno = val('relleno') === 'Relleno';
-  if (relleno && !sabores.length) { $('aviso').textContent = 'Elige al menos un relleno: nata, crema o trufa.'; return; }
-  const tipo = relleno ? `con relleno de ${new Intl.ListFormat('es').format(sabores)}, 1 kg aprox.` : 'sin relleno, 500 g';
+  if (nr && !sabores.length) { $('aviso').textContent = 'Elige el relleno: nata, crema o trufa.'; return; }
+  const con = new Intl.ListFormat('es').format(sabores);
+  const detalle = [ns && `${ns} sin relleno (medio kg aprox.)`, nr && `${nr} con relleno de ${con} (1 kg aprox.)`].filter(Boolean).join(' y ');
+  const tipo = [ns && `${ns} sin relleno`, nr && `${nr} relleno (${con})`].filter(Boolean).join(' + '); // para la hoja, máx. 80 caracteres
   $('aviso').textContent = '';
-  const msg = `Hola, quiero reservar ${n} ${n === 1 ? 'roscón' : 'roscones'} (${tipo}) para recoger en ${val('tienda')} el ${val('dia')}. Nombre: ${nombre} (reserva web)`;
+  const msg = `Hola, quiero reservar ${n} ${n === 1 ? 'roscón' : 'roscones'}: ${detalle}, para recoger en ${val('tienda')} el ${val('dia')}. Nombre: ${nombre} (reserva web)`;
   if (!API) { const u = wa(msg); if (!window.open(u, '_blank')) location.href = u; return; }
   const b = $('enviar'), antes = b.textContent;
   b.disabled = true; b.textContent = 'Generando tu vale…';
@@ -2556,7 +2566,13 @@ $('pedido').addEventListener('submit', async e => {
 });
 
 $('otra').addEventListener('click', () => { $('hecho').hidden = true; $('pedido').hidden = false; });
-const sabor = () => $('sabores').hidden = val('relleno') !== 'Relleno';
+const sabor = () => {
+  const ns = Number($('nsin').value), nr = Number($('nrel').value), n = ns + nr;
+  $('sabores').hidden = !nr;
+  for (const i of ['nsin', 'nrel']) $(i).closest('.prod').classList.toggle('on', Number($(i).value) > 0);
+  document.querySelectorAll('.paso button').forEach(b => b.disabled = b.dataset.d < 0 ? Number($(b.dataset.para).value) <= 0 : n >= 50);
+  $('total').textContent = n ? `Total: ${n} ${n === 1 ? 'roscón' : 'roscones'} · ${((ns * 2960 + nr * 3980) / 100).toLocaleString('es-ES', { minimumFractionDigits: 2 })} €` : '';
+};
 const solo6 = () => {
   const seis = val('dia') === '6 de enero', [pueblo, espacio] = document.querySelectorAll('input[name=tienda]');
   if (seis) pueblo.checked = true;
@@ -2564,7 +2580,9 @@ const solo6 = () => {
 };
 document.querySelectorAll('input[name=dia]').forEach(r => r.addEventListener('change', solo6));
 solo6();
-document.querySelectorAll('input[name=relleno]').forEach(r => r.addEventListener('change', sabor));
+document.querySelectorAll('.paso button').forEach(b => b.addEventListener('click', () => {
+  const i = $(b.dataset.para); i.value = Math.max(0, Number(i.value) + Number(b.dataset.d)); $('aviso').textContent = ''; sabor();
+}));
 sabor();
 // El enlace que va en el WhatsApp (#v=CODIGO) abre el vale.
 const enlace = /^#v=(CG-[A-Z2-9]{8}-[A-Z2-9]{4})$/.exec(location.hash);
